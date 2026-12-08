@@ -19,7 +19,7 @@ It's built for people who:
 - **Real Router, fake engines.** Point the lab at any Router binary: a release, `main`, or your PR branch. Nothing on the Router side is mocked.
 - **Checks both sides.** A scenario passes only when three observations agree: the Router's prefix-hit counter, the rank that actually served the request, and the cache hits recorded at that rank.
 - **Speaks vLLM's KV-event protocol.** Each rank publishes on a ZMQ PUB socket and serves a replay socket. Batches are MessagePack with sequence numbers. Block hashes are chained SHA-256 CBOR, sent as 32 bytes or as the low 64 bits.
-- **Ten vLLM versions.** Wire profiles cover v0.26.0 through v0.34.0. Each profile is verified by decoding the lab's frames with that tag's own Python event types and hash functions.
+- **Ten vLLM versions.** Wire profiles cover v0.27.0 through v0.35.0. Each profile is verified by decoding the lab's frames with that tag's own Python event types and hash functions.
 - **Fault injection.** Drop a cache-clear event, expire replay history, freeze cache writes, cut an SSE stream mid-response, or change the hash algorithm a rank advertises.
 - **Scales on one machine.** One Go process serves 100 worker addresses. On a GitHub macOS arm64 runner, 1,000,000 requests went through the Router at 8,608 req/s, and every worker received exactly 10,000.
 - **Policy comparisons.** Simulate prefill and decode cost, per-rank concurrency slots, cache capacity, and a continuous-batching token budget. Replay a seeded workload or your own JSONL trace, with every policy getting the same requests.
@@ -184,7 +184,7 @@ All flags, endpoints and output fields are listed in the [reference](docs/refere
 | macOS arm64, 100 workers, round robin | 1,000,000 / 1,000,000 requests, 8,608 req/s, p99 33.8 ms |
 | Linux x86_64, 100 workers, 3 policies | 1,000,000 requests per policy, client and worker counts match exactly |
 | Streaming under cache pressure, median of 3 | `cache_aware` reused 72.6% of prompt tokens at p95 TTFT 12.2 ms. `round_robin` reused 17.9% at p95 TTFT 10.4 ms. |
-| vLLM v0.26.0 – v0.34.0 | Wire decoding (byte and integer hashes) and two-rank Router tests pass for all ten versions |
+| vLLM v0.27.0 – v0.35.0 | Wire decoding (byte and integer hashes) and two-rank Router tests pass for all ten versions |
 
 The streaming row is why you should look at more than one metric: on this workload, the policy with the best cache reuse didn't have the best tail TTFT. Settings, caveats and raw JSON are in [Benchmarks](docs/benchmarks.md).
 

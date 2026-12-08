@@ -21,11 +21,14 @@ Router 固定在 [`159dcfc`](https://github.com/vllm-project/router/tree/159dcfc
 
 | vLLM tag | 不设种子时的 SHA-256 CBOR 根 | 事件源 | `BlockStored` 变化 |
 | --- | --- | --- | --- |
-| 0.26.0、0.27.0、0.27.1、0.28.0 | 随机（正向测试设种子为 0） | 静态配置 | 已有 group、spec、locality |
+| 0.27.0、0.27.1、0.28.0 | 随机（正向测试设种子为 0） | 静态配置 | 已有 group、spec、locality |
 | 0.29.0 | 固定 | 静态配置 | 新增可选 `ownership` |
 | 0.30.0 | 固定 | 静态配置 | 新增可选 `session_id` |
 | 0.31.0、0.32.0 | 固定 | HTTP discovery | 无新字段 |
 | 0.33.0、0.34.0 | 固定 | HTTP discovery | 新增可选 `lookahead_token_ids` |
+| 0.35.0 | 固定 | HTTP discovery | 无新字段 |
+
+v0.35.0 在 KV 和编码器缓存（EC）事件之间复用了上游发布器；上表只覆盖 KV 事件及单组、16-token block 的 CPU 模拟，不覆盖 EC、混合 KV 布局或真实引擎。未指定版本时，Lab 仍使用 v0.34.0 profile。
 
 以下也都通过：增删 Worker、Worker 在同一地址重启后重新注册、客户端取消 SSE、上游截断，以及回放客户端遇到截断流时以非零状态退出。[伸缩](../evidence/correctness/scale.json) · [流式](../evidence/correctness/stream.json)
 

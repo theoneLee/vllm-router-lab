@@ -1,15 +1,5 @@
 [
   {
-    "version": "0.26.0",
-    "vllm_commit": "568afb3a13806beb53bb2e6bd518269357b237c0",
-    "router": "159dcfcfcd717765d48b2ad24267f2a073d2501b",
-    "wire_bytes": "passed",
-    "wire_uint64": "passed",
-    "dual_rank_gap_replay": "passed",
-    "rank_eviction": "passed",
-    "discovery": "static"
-  },
-  {
     "version": "0.27.0",
     "vllm_commit": "4bdc8a788d2e2ce9165d552b3d4d8b72604626bf",
     "router": "159dcfcfcd717765d48b2ad24267f2a073d2501b",
@@ -92,6 +82,16 @@
   {
     "version": "0.34.0",
     "vllm_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "router": "159dcfcfcd717765d48b2ad24267f2a073d2501b",
+    "wire_bytes": "passed",
+    "wire_uint64": "passed",
+    "dual_rank_gap_replay": "passed",
+    "rank_eviction": "passed",
+    "discovery": "http"
+  },
+  {
+    "version": "0.35.0",
+    "vllm_commit": "4cc0dd4cb95e7cbe783e2532778520cfda95b914",
     "router": "159dcfcfcd717765d48b2ad24267f2a073d2501b",
     "wire_bytes": "passed",
     "wire_uint64": "passed",
