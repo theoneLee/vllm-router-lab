@@ -21,7 +21,7 @@ vLLM Router Lab 在 CPU 上跑一组假的 vLLM Worker，前面挂的是真实�
 - **真 Router，假引擎。** 任何 Router 二进制都能接：正式版、`main`，或者你的 PR 分支。Router 这一侧没有任何 mock。
 - **两边一起对账。** 只有三项观测同时对上，场景才算通过：Router 的前缀命中计数、实际处理请求的 rank、该 rank 记录的缓存命中数。
 - **兼容 vLLM 的 KV 事件协议。** 每个 rank 有一个 ZMQ PUB socket 和一个 replay socket。批次用 MessagePack 编码，带序号。block 哈希是链式 SHA-256 CBOR，可以按 32 字节或低 64 位发送。
-- **覆盖十个 vLLM 版本。** 协议 profile 覆盖 v0.26.0 到 v0.34.0。每个 profile 都用对应 tag 自己的 Python 事件类型和哈希函数解码 lab 发出的帧来验证。
+- **覆盖十个 vLLM 版本。** 协议 profile 覆盖 v0.27.0 到 v0.35.0。每个 profile 都用对应 tag 自己的 Python 事件类型和哈希函数解码 lab 发出的帧来验证。
 - **故障注入。** 丢掉一条清空缓存的事件、清掉 replay 历史、冻结缓存写入、把 SSE 流截断在半路，或者改掉某个 rank 上报的哈希算法。
 - **单机就能压大规模。** 一个 Go 进程提供 100 个 Worker 地址。在 GitHub 的 macOS arm64 runner 上，100 万次请求经过 Router，吞吐 8,608 req/s，每个 Worker 正好收到 10,000 次。
 - **策略对比。** 可以模拟 prefill 和 decode 耗时、每个 rank 的并发槽位、缓存容量和 continuous batching 的 token 预算。回放带种子的负载或你自己的 JSONL trace，每种策略收到的请求完全相同。
@@ -186,7 +186,7 @@ $ROUTER --worker-urls http://127.0.0.1:18000 http://127.0.0.1:18001 \
 | macOS arm64，100 个 Worker，round robin | 1,000,000 / 1,000,000 次请求，8,608 req/s，p99 33.8 ms |
 | Linux x86_64，100 个 Worker，3 种策略 | 每种策略 100 万次请求，客户端和 Worker 计数完全一致 |
 | 缓存压力下的流式负载，三轮中位数 | `cache_aware` 复用了 72.6% 的 prompt token，p95 TTFT 12.2 ms；`round_robin` 复用 17.9%，p95 TTFT 10.4 ms |
-| vLLM v0.26.0 – v0.34.0 | 十个版本的协议解码（字节和整数哈希）和双 rank Router 测试全部通过 |
+| vLLM v0.27.0 – v0.35.0 | 十个版本的协议解码（字节和整数哈希）和双 rank Router 测试全部通过 |
 
 流式那一行说明了为什么不能只看一个指标：在这份负载上，缓存复用最好的策略，尾部 TTFT 反而不是最好的。测试设置、注意事项和原始 JSON 见 [基准测试](docs/benchmarks.zh-CN.md)。
 

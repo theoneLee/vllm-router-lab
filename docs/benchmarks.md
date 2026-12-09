@@ -19,11 +19,14 @@ For each of ten vLLM tags, the lab's MessagePack frames were decoded with that t
 
 | vLLM tag | SHA-256 CBOR root without a seed | Event source | `BlockStored` changes |
 | --- | --- | --- | --- |
-| 0.26.0, 0.27.0, 0.27.1, 0.28.0 | Random (positive test sets seed 0) | Static config | Has group, spec, locality |
+| 0.27.0, 0.27.1, 0.28.0 | Random (positive test sets seed 0) | Static config | Has group, spec, locality |
 | 0.29.0 | Fixed | Static config | Adds optional `ownership` |
 | 0.30.0 | Fixed | Static config | Adds optional `session_id` |
 | 0.31.0, 0.32.0 | Fixed | HTTP discovery | No new fields |
 | 0.33.0, 0.34.0 | Fixed | HTTP discovery | Adds optional `lookahead_token_ids` |
+| 0.35.0 | Fixed | HTTP discovery | No new fields |
+
+v0.35.0 shares the upstream publisher between KV and encoder-cache (EC) events. The table covers KV events in the single-group, 16-token-block CPU simulation, not EC, hybrid cache layouts, or a live engine. The lab still defaults to the v0.34.0 profile when no version is specified.
 
 These also passed: adding and removing workers, re-registering a worker restarted on the same address, client-cancelled SSE, an upstream cut, and the replay client exiting non-zero on a truncated stream. [Scaling](../evidence/correctness/scale.json) · [Streaming](../evidence/correctness/stream.json)
 
